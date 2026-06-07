@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Storage.Business.Abstractions/Storage.Business.Abstractions.csproj" />
+  <Project Path="Storage.Business/Storage.Business.csproj" />
+  <Project Path="Storage.DataAccess.Abstractions/Storage.DataAccess.Abstractions.csproj" />
+  <Project Path="Storage.DataAccess/Storage.DataAccess.csproj" />
+  <Project Path="Storage.Migrations/Storage.Migrations.csproj" Id="079292c9-85c4-44f3-a456-9317e30080db" />
+  <Project Path="Storage/Storage.csproj" />
+</Solution>

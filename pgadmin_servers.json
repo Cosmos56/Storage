@@ -1,0 +1,15 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Storage DB",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "storage_db",
+      "Username": "postgres",
+      "Password": "postgres",
+      "SSLMode": "prefer",
+      "SavePassword": true
+    }
+  }
+}

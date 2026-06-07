@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>c68a88c5-ead7-4799-8832-d21fda695c92</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.23.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Storage.Business.Abstractions\Storage.Business.Abstractions.csproj" />
+    <ProjectReference Include="..\Storage.Business\Storage.Business.csproj" />
+    <ProjectReference Include="..\Storage.DataAccess\Storage.DataAccess.csproj" />
+  </ItemGroup>
+
+</Project>
