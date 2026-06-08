@@ -1,48 +1,80 @@
-﻿using Storage.Business.Abstractions.Equipment.Models;
+﻿using Microsoft.EntityFrameworkCore;
+using Storage.Business.Abstractions.Equipment.Models;
 using Storage.DataAccess.Abstractions;
 
 namespace Storage.DataAccess.Equipment
 {
-    public class EquipmentDao : IEquipmentDao
+    public class EquipmentDao(StorageDbContext context) : IEquipmentDao
     {
-        public Task<EquipmentDalModel> AddAsync(EquipmentDalModel model)
+
+        public async Task<EquipmentDalModel?> GetByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            return await context.Equipments
+                .AsNoTracking()
+                .Include(e => e.EquipmentType)
+                .FirstOrDefaultAsync(e => e.Id == id);
         }
 
-        public Task<bool> DeleteAsync(int id)
+        public async Task<IEnumerable<EquipmentDalModel>> GetAllAsync()
         {
-            throw new NotImplementedException();
+            return await context.Equipments
+                .AsNoTracking()
+                .Include(e => e.EquipmentType)
+                .OrderBy(e => e.InventoryNumber)
+                .ToListAsync();
         }
 
-        public Task<IEnumerable<EquipmentDalModel>> GetAllAsync()
+        public async Task<EquipmentDalModel> AddAsync(EquipmentDalModel model)
         {
-            throw new NotImplementedException();
+            await context.Equipments.AddAsync(model);
+            await context.SaveChangesAsync();
+            return await GetByIdAsync(model.Id) ?? model;
         }
 
-        public Task<IEnumerable<EquipmentTypeDalModel>> GetAllEquipmentTypesAsync()
+        public async Task<EquipmentDalModel> UpdateAsync(EquipmentDalModel model)
         {
-            throw new NotImplementedException();
+            context.Equipments.Update(model);
+            await context.SaveChangesAsync();
+            return await GetByIdAsync(model.Id) ?? model;
         }
 
-        public Task<EquipmentDalModel> GetByIdAsync(int id)
+        public async Task<bool> DeleteAsync(int id)
         {
-            throw new NotImplementedException();
+            var entity = await context.Equipments.FindAsync(id);
+            if (entity == null)
+                return false;
+
+            context.Equipments.Remove(entity);
+            await context.SaveChangesAsync();
+
+            return true;
         }
 
-        public Task<EquipmentTypeDalModel> GetEquipmentTypeByIdAsync(int typeId)
+        public async Task<EquipmentTypeDalModel?> GetEquipmentTypeByIdAsync(int typeId)
         {
-            throw new NotImplementedException();
+            return await context.EquipmentTypes
+                .AsNoTracking()
+                .FirstOrDefaultAsync(t => t.Id == typeId);
         }
 
-        public Task<bool> IsInventoryNumberUniqueAsync(string inventoryNumber, int? excludeId = null)
+        public async Task<IEnumerable<EquipmentTypeDalModel>> GetAllEquipmentTypesAsync()
         {
-            throw new NotImplementedException();
+            return await context.EquipmentTypes
+                .AsNoTracking()
+                .OrderBy(t => t.Name)
+                .ToListAsync();
         }
 
-        public Task<EquipmentDalModel> UpdateAsync(EquipmentDalModel model)
+        public async Task<bool> IsInventoryNumberUniqueAsync(string inventoryNumber, int? excludeId = null)
         {
-            throw new NotImplementedException();
+            var query = context.Equipments
+                .AsNoTracking()
+                .Where(e => e.InventoryNumber == inventoryNumber);
+
+            if (excludeId.HasValue)
+                query = query.Where(e => e.Id != excludeId.Value);
+
+            return !await query.AnyAsync();
         }
     }
 }
