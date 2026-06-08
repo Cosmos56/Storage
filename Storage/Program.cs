@@ -55,6 +55,10 @@ if (app.Environment.IsDevelopment())
     db.Database.Migrate(); // Применяет все ожидающие миграции
 }
 
+app.Map(
+    "/ping",
+    applicationBuilder => applicationBuilder
+        .Run(async httpContext => await httpContext.Response.WriteAsync("pong").ConfigureAwait(false)));
 app.UseAuthorization();
 app.MapControllers();
 app.Run();
