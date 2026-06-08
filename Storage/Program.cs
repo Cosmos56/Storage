@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.EntityFrameworkCore;
 using Storage.Business.Abstractions.Equipment;
 using Storage.Business.Equipment;
@@ -6,6 +7,19 @@ using Storage.DataAccess.Abstractions;
 using Storage.DataAccess.Equipment;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddApiVersioning(options =>
+{
+    options.ApiVersionReader = ApiVersionReader.Combine(
+        new UrlSegmentApiVersionReader(),     
+        new QueryStringApiVersionReader("api-version"),  // ?api-version=1.0
+        new HeaderApiVersionReader("X-API-Version")      // Header: X-API-Version: 1.0
+    );
+}).AddApiExplorer(options =>
+{
+    // Формат подстановки версии в URL для Swagger
+    options.GroupNameFormat = "'v'VVV";
+});
 
 // 🔹 1. Регистрация DbContext
 builder.Services.AddDbContext<StorageDbContext>(options =>

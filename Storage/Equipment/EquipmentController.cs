@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 using Storage.Business.Abstractions.Equipment;
 using Storage.Equipment.Dtos;
@@ -5,7 +6,8 @@ using Storage.Equipment.Dtos;
 namespace Storage.Equipment
 {
     [ApiController]
-    [Route("[controller]")]
+    [Route("api/v{version:apiVersion}/[controller]")]
+    [ApiVersion("1.0")]
     public class EquipmentController : ControllerBase
     {
         private readonly IEquipmentService _equipmentService;
